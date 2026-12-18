@@ -123,7 +123,8 @@ simplest approach that gives a non-trivial result.
 
 Once you have a baseline, update `TUTORIAL.md` Step 5 to have students
 implement it. If it feels like too much code to put inline in the tutorial,
-it is probably too complicated.
+it is probably too complicated. Name modules students will create `my_*` in
+the docs, or `tests/test_scripts.py` will try to import them.
 
 Also remove the `skip` marker from `test_run_example_strategy_end_to_end` in
 `tests/test_scripts.py`, so CI exercises a real run from now on.

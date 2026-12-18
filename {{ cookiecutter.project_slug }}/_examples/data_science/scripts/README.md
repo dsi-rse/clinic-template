@@ -7,7 +7,7 @@ function from `{{ cookiecutter.code_directory }}`; run it with
 | Script | Does |
 | --- | --- |
 | `predict_and_evaluate.py` | Run a strategy over every input, save a run directory under `DATA_DIR/output/`, evaluate it. The usual way to try a strategy. `make run STRATEGY=... ARGS="..."` calls this. |
-| `evaluate.py` | Re-score a saved run directory, e.g. after changing or adding an evaluator. No inference is repeated. |
+| `evaluation.py` | Re-score a saved run directory, e.g. after changing or adding an evaluator. No inference is repeated. |
 
 Rules: scripts import from the package, the package never imports from
 scripts. Logic lives in `src/{{ cookiecutter.code_directory }}/`; the shared

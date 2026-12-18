@@ -21,7 +21,7 @@
 - Core functionality that is needed for notebooks should be imported from {package-name}
 
 ### Data
-- Data should be read from the directory specified in settings.DATA_DIR. Generated results are written to DATA_DIR/output/.
+- Data should be read from the directory specified in settings.DATA_DIR.{% if cookiecutter.data_dir != 'none' %} Generated results are written to DATA_DIR/output/.{% endif %}
   - DATA_DIR should have a documented and well-organized structure that clearly distinguishes different types of files.
   - Runnable scripts can take data input and output paths as arguments, but should have defaults that are standard locations in DATA_DIR.
 

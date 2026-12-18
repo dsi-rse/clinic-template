@@ -29,6 +29,8 @@ class ClassifierEvaluator(Evaluator):
     def make_plots(self, results: dict) -> dict[str, plt.Figure]:
         """A confusion matrix over every evaluated item, saved as ``confusion_matrix.png``."""
         rows = [r for r in results["per_item"].values() if r["status"] == "evaluated"]
+        if not rows:
+            return {}
         labels = sorted(
             {r["actual"] for r in rows} | {r["predicted"] for r in rows}, key=str
         )

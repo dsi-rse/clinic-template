@@ -8,7 +8,7 @@ import importlib
 import re
 from pathlib import Path
 
-import evaluate
+import evaluation
 import predict_and_evaluate
 import pytest
 
@@ -36,12 +36,18 @@ def test_every_script_has_a_docstring_and_main():
         assert 'if __name__ == "__main__":' in text, path.name
 
 
-def test_parse_params_json_decodes_values():
+def test_parse_params_decodes_values():
     assert parse_params(["model=x", "threshold=0.7", "flags=[1,2]", "on=true"]) == {
         "model": "x",
         "threshold": 0.7,
         "flags": [1, 2],
         "on": True,
+    }
+    # Python spellings work too
+    assert parse_params(["label=False", "on=True", "limit=None"]) == {
+        "label": False,
+        "on": True,
+        "limit": None,
     }
     with pytest.raises(SystemExit):
         parse_params(["no-equals-sign"])
@@ -56,9 +62,9 @@ def test_help_lists_strategies_and_evaluators(capsys):
         assert name in out
 
 
-def test_evaluate_help_exits_zero(capsys):
+def test_evaluation_help_exits_zero(capsys):
     with pytest.raises(SystemExit) as exc:
-        evaluate.main(["--help"])
+        evaluation.main(["--help"])
     assert exc.value.code == 0
     assert "run_dir" in capsys.readouterr().out
 
@@ -88,7 +94,7 @@ def test_doc_import_lines_resolve():
 
 @pytest.mark.skip(
     reason="Needs data.py implemented: remove this marker once load_inputs() and "
-    "load_expected_outputs() work (see PROJECT_SETUP.md, section 4)."
+    "load_expected_outputs() work."
 )
 def test_run_example_strategy_end_to_end(tmp_path, capsys):
     predict_and_evaluate.main(
@@ -109,5 +115,5 @@ def test_run_example_strategy_end_to_end(tmp_path, capsys):
     assert f"Run saved to {run_dir}" in out
 
     before = (run_dir / "evaluation.json").read_text()
-    evaluate.main([str(run_dir)])
+    evaluation.main([str(run_dir)])
     assert (run_dir / "evaluation.json").read_text() == before  # deterministic

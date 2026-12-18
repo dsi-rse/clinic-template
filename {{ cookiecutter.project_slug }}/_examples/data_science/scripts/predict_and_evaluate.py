@@ -1,6 +1,6 @@
 """Run a strategy over every input and evaluate it. The usual way to try a strategy.
 
-Use scripts/evaluate.py to re-score a saved run without repeating inference.
+Use scripts/evaluation.py to re-score a saved run without repeating inference.
 
 Examples (inside the container; prefix with ``uv run`` outside it)::
 

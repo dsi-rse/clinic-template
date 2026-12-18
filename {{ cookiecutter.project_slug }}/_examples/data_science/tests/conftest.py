@@ -9,4 +9,7 @@ imported. ``setdefault`` means a real ``.env`` or environment still wins.
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
+load_dotenv()
 os.environ.setdefault("DATA_DIR", str(Path(__file__).resolve().parents[1] / "data"))

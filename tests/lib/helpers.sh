@@ -205,7 +205,7 @@ test_examples_data_science() {
         "src/$module_name/inference_strategies/example_strategy.py"
         "scripts/README.md"
         "scripts/predict_and_evaluate.py"
-        "scripts/evaluate.py"
+        "scripts/evaluation.py"
         "tests/conftest.py"
         "tests/test_scripts.py"
         "TUTORIAL.md"
@@ -256,7 +256,7 @@ from $module_name.framework import base, cli_options, pipeline
 from $module_name.evaluators import classifier_evaluator, example_evaluator
 from $module_name.inference_strategies import example_strategy
 sys.path.insert(0, 'scripts')
-import evaluate, predict_and_evaluate
+import evaluation, predict_and_evaluate
 assert 'ExampleStrategy' in base.discover_inference_strategies()
 assert {'ClassifierEvaluator', 'ExampleEvaluator'} <= set(base.discover_evaluators())
 print('   ✓ all data-science example modules imported and discovered')
@@ -399,9 +399,9 @@ test_ds_scripts_help() {
             return 1
         fi
     done
-    out=$(docker compose run --rm "$service_name" python scripts/evaluate.py --help)
+    out=$(docker compose run --rm "$service_name" python scripts/evaluation.py --help)
     if ! echo "$out" | grep -q "run_dir"; then
-        echo "   ✗ evaluate.py --help does not mention run_dir"
+        echo "   ✗ evaluation.py --help does not mention run_dir"
         return 1
     fi
     echo "   ✓ both scripts print help listing the discovered plug-ins"

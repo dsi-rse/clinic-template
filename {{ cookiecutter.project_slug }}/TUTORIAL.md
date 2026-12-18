@@ -379,8 +379,8 @@ the two steps:
 ```python
 from {{ cookiecutter.code_directory }}.framework.pipeline import run_inference, run_evaluation
 
-# Run inference only
-run_dir = run_inference("MyStrategy", params={"threshold": 0.8})
+# Run inference only (add params={"threshold": 0.8} if your strategy takes parameters)
+run_dir = run_inference("MyStrategy")
 
 run_evaluation(run_dir, "ExampleEvaluator")
 ```
@@ -416,8 +416,8 @@ To re-evaluate an existing run with a different evaluator, without re-running
 inference (use the path printed at the end of the previous command):
 
 ```bash
-python scripts/evaluate.py \
-    "$DATA_DIR/output/MyStrategy/2025-01-15_14-30-00" \
+python scripts/evaluation.py \
+    "$DATA_DIR/output/MyStrategy/2025-01-15_14-30-00_123456" \
     --evaluator ClassifierEvaluator
 ```
 
@@ -429,6 +429,12 @@ python scripts/predict_and_evaluate.py --help
 
 From your own machine, without opening a shell in the container, `make run`
 does the same thing:
+
+```bash
+make run STRATEGY=MyStrategy
+```
+
+If your strategy takes parameters:
 
 ```bash
 make run STRATEGY=MyStrategy ARGS="--param threshold=0.8"
@@ -703,22 +709,23 @@ After the agent writes the files:
 
 ## Step 6: Ship
 
-Push to `main`:
+Commit your changes on a branch, push it, and open a pull request on GitHub:
 
 ```bash
+git checkout -b update-dashboard
 git add dashboard/
 git commit -m "feat: update dashboard"
-git push origin main
+git push -u origin update-dashboard
 ```
 
-GitHub Actions runs automatically:
+GitHub Actions runs automatically on the pull request:
 
 1. Pulls data from Box via `scripts/pull_data.py` (fails fast if total exceeds 150 MB).
 2. Runs `npm ci && npm run build`.
 3. Runs the Playwright smoke tests (all three tabs render; the filter changes the numbers).
-4. Deploys to Cloudflare Pages: `https://<slug>-dashboard.pages.dev`.
+4. Deploys a preview to Cloudflare Pages and comments the link on the pull request.
 
-The deploy step is skipped on pull requests — PRs only build and test.
+When the pull request is merged into `main`, the same steps run again and deploy to `https://<slug>-dashboard.pages.dev`.
 
 > **One-time setup required** before the first deploy.  Ask your mentor to follow the Cloudflare and Box setup steps in the project-root `PROJECT_SETUP.md`.
 

@@ -5,7 +5,7 @@ changing or adding an evaluator, so no inference is repeated.
 
 Example::
 
-    python scripts/evaluate.py "$DATA_DIR/output/ExampleStrategy/2026-09-27_10-15-00" --evaluator ExampleEvaluator
+    python scripts/evaluation.py "$DATA_DIR/output/ExampleStrategy/2026-09-27_10-15-00_123456" --evaluator ExampleEvaluator
 """
 
 from __future__ import annotations

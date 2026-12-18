@@ -47,6 +47,9 @@ def run_inference(
 ) -> Path:
     """Load the inputs, run a strategy on each one, and save the run.
 
+    Also loads the expected outputs and saves them as ``labels.json``, so both
+    loaders in ``data.py`` must be implemented.
+
     Args:
         strategy_name: Class name of an :class:`InferenceStrategy` subclass.
         output_dir: Base directory; the run lands in ``output_dir/<name>/<timestamp>``.
@@ -78,7 +81,9 @@ def run_inference(
             len(inputs),
         )
 
-    run_dir = output_dir / strategy_name / datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    # Microseconds keep runs started in the same second in separate folders.
+    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S_%f")
+    run_dir = output_dir / strategy_name / timestamp
     run_dir.mkdir(parents=True, exist_ok=True)
     _dump(run_dir / "predictions.json", predictions)
     _dump(run_dir / "labels.json", labels)
@@ -152,7 +157,14 @@ def load_predictions(run_dir: Path) -> dict[str, Prediction]:
 
 
 def _dump(path: Path, obj: object) -> None:
-    path.write_text(json.dumps(obj, indent=2, default=str), encoding="utf-8")
+    path.write_text(json.dumps(obj, indent=2, default=_json_default), encoding="utf-8")
+
+
+def _json_default(value: object) -> object:
+    """Save numpy values as plain Python ones; anything else JSON can't store as text."""
+    if hasattr(value, "tolist"):  # numpy scalars and arrays
+        return value.tolist()
+    return str(value)
 
 
 def _git_commit() -> str | None:

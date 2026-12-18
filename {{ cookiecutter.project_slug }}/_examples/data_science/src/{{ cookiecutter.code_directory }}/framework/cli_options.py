@@ -14,6 +14,7 @@ purpose: the traceback points straight at the broken file.
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import logging
 from pathlib import Path
@@ -57,7 +58,8 @@ def add_strategy_option(parser: argparse.ArgumentParser) -> None:
         metavar="KEY=VALUE",
         help=(
             "Strategy constructor argument; repeat for several. "
-            "Values are JSON-decoded when possible, e.g. threshold=0.7 or label=false."
+            "Values are decoded as JSON or Python literals when possible, "
+            "e.g. threshold=0.7, label=false or label=False."
         ),
     )
 
@@ -83,14 +85,23 @@ def add_run_options(parser: argparse.ArgumentParser) -> None:
 
 
 def parse_params(params: list[str]) -> dict[str, object]:
-    """Turn ``["threshold=0.7", "label=false", "name=x"]`` into a dict, JSON-decoding values."""
+    """Turn ``["threshold=0.7", "label=false", "name=x"]`` into a dict, decoding values."""
     parsed: dict[str, object] = {}
     for p in params:
         key, sep, value = p.partition("=")
         if not sep:
             raise SystemExit(f"--param expects KEY=VALUE, got {p!r}")
-        try:
-            parsed[key] = json.loads(value)
-        except (json.JSONDecodeError, ValueError):
-            parsed[key] = value
+        parsed[key] = _decode_value(value)
     return parsed
+
+
+def _decode_value(value: str) -> object:
+    """Read a value as JSON, then as a Python literal (``False``, ``None``), else keep the text."""
+    try:
+        return json.loads(value)
+    except ValueError:
+        pass
+    try:
+        return ast.literal_eval(value)
+    except (ValueError, SyntaxError):
+        return value
