@@ -6,9 +6,13 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-
+{% if cookiecutter.data_dir != 'none' %}
+from {{ cookiecutter.code_directory }}.settings import DATA_DIR
+{% endif %}
 current_directory = Path(__file__).parent
 REPO_ROOT = current_directory.parent.parent
+# Where generated results are written.
+OUTPUT_DIR = {% if cookiecutter.data_dir != 'none' %}DATA_DIR{% else %}REPO_ROOT{% endif %} / "output"
 
 
 def save_random_dataframe(output_directory: Path, output_file: Path) -> None:

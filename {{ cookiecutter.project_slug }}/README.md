@@ -146,7 +146,7 @@ python scripts/predict_and_evaluate.py \
 To re-score an existing run with a different evaluator, without re-running inference, pass the run folder printed after `Run saved to`:
 
 ```bash
-python scripts/evaluation.py "$DATA_DIR/output/MyStrategy/2025-01-01_12-00-00_123456" --evaluator ExampleEvaluator
+python scripts/evaluation.py path/to/run_folder --evaluator ExampleEvaluator
 ```
 
 Add `--help` to see all available options for either script, including the list of strategies and evaluators it found:
