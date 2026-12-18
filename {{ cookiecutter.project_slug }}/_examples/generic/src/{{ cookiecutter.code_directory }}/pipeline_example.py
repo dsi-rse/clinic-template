@@ -3,7 +3,11 @@
 
 import submitit
 {% endif %}
-from {{ cookiecutter.code_directory }}.preprocess_util_lib_example import REPO_ROOT, save_random_dataframe
+from {{ cookiecutter.code_directory }}.preprocess_util_lib_example import (
+    OUTPUT_DIR,
+{% if cookiecutter.cluster == 'yes' %}    REPO_ROOT,
+{% endif %}    save_random_dataframe,
+)
 
 if __name__ == "__main__":
     {% if cookiecutter.cluster == 'yes' %}
@@ -36,7 +40,7 @@ if __name__ == "__main__":
     # set up logging and results
     name = query.get("name", query_path.stem)
 
-    output_directory = query.get("output_directory", REPO_ROOT / "output")
+    output_directory = query.get("output_directory", OUTPUT_DIR)
     output_file = query.get("output_file")
     output_directory = Path(output_directory)
     output_directory.mkdir(parents=True, exist_ok=True)
@@ -61,7 +65,7 @@ if __name__ == "__main__":
                 output_file,
             ){% else %}# This is an example of running the code as a pipeline
     # Rather than through a notebook
-    output_directory = REPO_ROOT / "output"
+    output_directory = OUTPUT_DIR
     output_file = "sample_output.csv"
     output_directory.mkdir(parents=True, exist_ok=True)
 
